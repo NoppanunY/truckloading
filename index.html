@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Truck Loading</title>
+  <style>
+    .error-box {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #7f1d1d;
+      color: white;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #f87171;
+      z-index: 9999;
+      max-width: 80%;
+    }
+  </style>
+  <!-- Error Handler Script -->
+  <script>
+    window.onerror = function (message, source, lineno, colno, error) {
+      const root = document.getElementById('root');
+      if (root) {
+        root.innerHTML = `<div class="error-box">
+                  <h3 class="text-xl font-bold mb-2">System Error</h3>
+                  <p>Message: ${message}</p>
+                  <p class="text-sm opacity-80 mt-2">Line: ${lineno}:${colno}</p>
+              </div>`;
+      }
+      console.error('Global Error:', error);
+    };
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>
